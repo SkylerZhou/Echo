@@ -31,3 +31,18 @@ for filename in files_to_process:
 
 print("Files processed successfully.")
 
+
+
+# SZ ADDED FOR DEBUGGING - SEP 30 2025
+print(f"DEBUG: Copying CSV from {src} and writing to {dest}")
+
+csv_input_filepath = os.path.join(src, 'file_paths.csv')
+csv_output_filepath = os.path.join(dest, 'file_paths.csv')
+
+print(f"Reading CSV file paths from: {csv_input_filepath}")
+csv_df = pd.read_csv(csv_input_filepath)
+
+print(f"Writing CSV file paths to: {csv_output_filepath}")
+csv_df.to_csv(csv_output_filepath, index=False)
+
+print(f"DEBUG DONE")
